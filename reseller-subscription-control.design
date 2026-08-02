@@ -1,0 +1,217 @@
+{
+  "data": [
+    {
+      "id": "page-simple-login",
+      "title": "Simple Access",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785703389714,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-654769fa",
+          "measuredAt": 1785706030054
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/simple-login.html",
+        "interactions": [
+          {
+            "domId": "goto-admin-dashboard",
+            "targetPageId": "page-admin-dashboard",
+            "transitionLabel": "Admin access"
+          },
+          {
+            "domId": "goto-user-dashboard",
+            "targetPageId": "page-user-dashboard",
+            "transitionLabel": "User access"
+          },
+          {
+            "domId": "goto-reseller-dashboard",
+            "targetPageId": "page-reseller-dashboard",
+            "transitionLabel": "Reseller access"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-admin-login",
+      "title": "Archived Admin Access",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785704780000,
+      "canvasData": {
+        "x": 0,
+        "y": 1658,
+        "group": 99,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-300cef35",
+          "measuredAt": 1785706030054
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/admin-login.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-reseller-login",
+      "title": "Archived Reseller Access",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785704780000,
+      "canvasData": {
+        "x": 620,
+        "y": 1658,
+        "group": 99,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 900,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-5bde1214",
+          "measuredAt": 1785706030054
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/reseller-login.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-admin-dashboard",
+      "title": "Admin Dashboard",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785702081393,
+      "canvasData": {
+        "x": 620,
+        "y": 0,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 3371,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-2aabdca8",
+          "measuredAt": 1785706030054
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/admin-dashboard.html",
+        "interactions": [
+          {
+            "domId": "back-admin-login",
+            "targetPageId": "page-admin-login",
+            "hideEdge": true,
+            "transitionLabel": "Sign out"
+          },
+          {
+            "domId": "open-user-view",
+            "targetPageId": "page-user-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "Limited access view"
+          },
+          {
+            "domId": "open-reseller-portal",
+            "targetPageId": "page-reseller-login",
+            "hideEdge": true,
+            "transitionLabel": "Reseller login"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-user-dashboard",
+      "title": "User Dashboard",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785702081393,
+      "canvasData": {
+        "x": 620,
+        "y": 646,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1316,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-e04d5b06",
+          "measuredAt": 1785706030054
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/user-dashboard.html",
+        "interactions": [
+          {
+            "domId": "back-user-login",
+            "targetPageId": "page-admin-login",
+            "hideEdge": true,
+            "transitionLabel": "Back to access"
+          },
+          {
+            "domId": "open-admin-overview",
+            "targetPageId": "page-admin-dashboard",
+            "hideEdge": true,
+            "transitionLabel": "Admin overview"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-reseller-dashboard",
+      "title": "Reseller Dashboard",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1785702081393,
+      "canvasData": {
+        "x": 620,
+        "y": 1144,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 2192,
+          "viewportWidth": 1440,
+          "sourceHash": "fnv1a-af18c7a6",
+          "measuredAt": 1785706030054
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/reseller-dashboard.html",
+        "interactions": [
+          {
+            "domId": "back-reseller-login",
+            "targetPageId": "page-reseller-login",
+            "hideEdge": true,
+            "transitionLabel": "Sign out"
+          },
+          {
+            "domId": "goto-admin-access-from-reseller",
+            "targetPageId": "page-admin-login",
+            "hideEdge": true,
+            "transitionLabel": "Admin access"
+          }
+        ]
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "Reseller Subscription Control",
+    "designLibrary": {
+      "name": "Apple",
+      "id": "dl_builtin_apple",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "/Users/mac-faress/.trae/design_libraries/dl_builtin_apple",
+      "versionSource": null
+    },
+    "visualEditorEnabled": true
+  }
+}

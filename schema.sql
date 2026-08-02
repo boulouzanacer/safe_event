@@ -1,0 +1,39 @@
+CREATE TABLE IF NOT EXISTS admins (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  display_name VARCHAR(180) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS clients (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(180) NOT NULL,
+  username VARCHAR(120) NOT NULL UNIQUE,
+  password_value VARCHAR(255) NOT NULL,
+  plan_name VARCHAR(120) NOT NULL,
+  subscription_status ENUM('active', 'renew_soon', 'expired', 'blocked') NOT NULL DEFAULT 'active',
+  reseller_name VARCHAR(180) NOT NULL DEFAULT 'Direct',
+  date_created DATE NOT NULL,
+  date_expiry DATE NOT NULL,
+  current_ip VARCHAR(120) NULL,
+  database_path VARCHAR(255) NULL,
+  last_connected_at DATETIME NULL,
+  is_connected TINYINT(1) NOT NULL DEFAULT 0,
+  notes TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS access_logs (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  client_id INT UNSIGNED NULL,
+  username VARCHAR(120) NOT NULL,
+  current_ip VARCHAR(120) NULL,
+  database_path VARCHAR(255) NOT NULL,
+  login_status ENUM('success', 'failed') NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_access_logs_client
+    FOREIGN KEY (client_id) REFERENCES clients(id)
+    ON DELETE SET NULL
+);

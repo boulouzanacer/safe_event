@@ -1,0 +1,104 @@
+{
+  "success": true,
+  "outcome": "passed",
+  "repairable": true,
+  "terminalViolations": [],
+  "terminalBlockingSummary": null,
+  "skillProvenance": {
+    "name": "solo-design",
+    "version": "2026.07.22.00.00.00",
+    "version_source": "skill-release-manifest.json",
+    "runtime_skill_dir": null,
+    "recorded_at": null,
+    "expected_version": "2026.07.22.00.00.00",
+    "status": "matched",
+    "read_status": "ok"
+  },
+  "operatingMode": "library-bound",
+  "renderBlockingErrorCount": 0,
+  "softWarningCount": 3,
+  "renderBlockingErrors": [],
+  "errorSignatures": [],
+  "softWarnings": [
+    "[library-bound-css] admin-dashboard.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.admin-app-shell, .admin-content-grid, .sidebar-link, .status-badge, .status-live, .status-soft, .status-expired, .inspector-panel). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] reseller-dashboard.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.app-shell-grid, .app-shell-sidebar). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] simple-login.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.access-shell, .sr-only). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
+  ],
+  "repairPlanHints": [],
+  "repairActionTable": [],
+  "errorCount": 0,
+  "warningCount": 3,
+  "errors": [],
+  "warnings": [
+    "[library-bound-css] admin-dashboard.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.admin-app-shell, .admin-content-grid, .sidebar-link, .status-badge, .status-live, .status-soft, .status-expired, .inspector-panel). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] reseller-dashboard.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.app-shell-grid, .app-shell-sidebar). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead.",
+    "[library-bound-css] simple-login.html: Library-bound mode discourages custom CSS class definitions in <style> blocks (.access-shell, .sr-only). Prefer Tailwind utilities plus Library brand CSS variables/component JSON instead."
+  ],
+  "validationRunDisciplineStatus": {
+    "declared": true,
+    "restoreMode": false,
+    "maxFullValidationRuns": 2,
+    "validationHistoryCount": 1,
+    "repairLedgerCount": 0,
+    "softWarningsTriggerRepair": false,
+    "terminalState": null,
+    "nextAction": null,
+    "violations": [],
+    "success": true
+  },
+  "terminalState": null,
+  "nextCheck": {
+    "type": "finish-readiness",
+    "command": "node '/Users/mac-faress/.trae/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs' '/Users/mac-faress/Documents/trae_projects/safe_event_web/reseller-subscription-control' --check=all",
+    "fullValidationAllowed": false,
+    "reason": "workspace validation passed; run complete finish readiness before final delivery"
+  },
+  "repairBatch": [],
+  "repairContextPacket": {
+    "schema_version": "1.0",
+    "purpose": "small-context repair packet; read this before full validation-report.json",
+    "success": true,
+    "terminalState": null,
+    "skillProvenance": {
+      "name": "solo-design",
+      "version": "2026.07.22.00.00.00",
+      "version_source": "skill-release-manifest.json",
+      "runtime_skill_dir": null,
+      "recorded_at": null,
+      "expected_version": "2026.07.22.00.00.00",
+      "status": "matched",
+      "read_status": "ok"
+    },
+    "renderBlockingErrorCount": 0,
+    "softWarningCount": 3,
+    "renderBlockingErrors": [],
+    "repairActionTable": [],
+    "nextCheck": {
+      "type": "finish-readiness",
+      "command": "node '/Users/mac-faress/.trae/builtin/design/default/skills/solo-design/shared-runtime/deterministic-tooling/validate-finish-readiness.mjs' '/Users/mac-faress/Documents/trae_projects/safe_event_web/reseller-subscription-control' --check=all",
+      "fullValidationAllowed": false,
+      "reason": "workspace validation passed; run complete finish readiness before final delivery"
+    },
+    "forbidden": [
+      "do not read validator source",
+      "do not rerun full validation when nextCheck.fullValidationAllowed=false",
+      "do not start preview/browser unless user explicitly asks",
+      "do not hand-edit repair ledger fields"
+    ]
+  },
+  "projectFileHashes": {
+    "reseller-subscription-control.design": "61ed637f6317a4aab1d79598ddc0bacec7bfa196706a7eee38784008dc96832e",
+    "colors_and_type.css": "4506ed3a0b6e067aa1ad4cf2c17ee0c3b6563653e58b95b0a6b04ac163135f54",
+    "runtime-orchestration-summary.json": "3be40a65260451163587bd337e3a1fbd2c4d450d3b53a62c67522e9a674619f4",
+    "pages/admin-dashboard.html": "04909fe61d0a24b9f9a2d7494a8c61d94822dd743c9ebc7b29082abb83d227e3",
+    "pages/admin-login.html": "f1ea9d71ab6e2626ddc0631b3a179299de4c59df10c9cff1a724d8bc9d27cce0",
+    "pages/reseller-dashboard.html": "f04a192dab62162a6f4eca40d1b87bad99aadeebafb1faedeea6e92713609bee",
+    "pages/reseller-login.html": "c478d781da6d8d10bef12dcc50ef0a4690e94089da9c39f7aec751ec3c3718ab",
+    "pages/simple-login.html": "c891a83493a2579d9c797f1755e113f3837022a242e45bb44e7b7208ad0cb986",
+    "pages/user-dashboard.html": "822c8c5b85f02e5fc053c58b357e41879f0c42fe836cc6e7318fa1fef7363c36"
+  },
+  "designDir": "/Users/mac-faress/Documents/trae_projects/safe_event_web/reseller-subscription-control",
+  "expectedPages": 6,
+  "requireInteractions": "goto-admin-dashboard:simple-login.html,goto-user-dashboard:simple-login.html,goto-reseller-dashboard:simple-login.html,back-admin-login:admin-dashboard.html,open-user-view:admin-dashboard.html,open-reseller-portal:admin-dashboard.html,back-user-login:user-dashboard.html,open-admin-overview:user-dashboard.html,back-reseller-login:reseller-dashboard.html,goto-admin-access-from-reseller:reseller-dashboard.html",
+  "checkedAt": "2026-08-02T21:19:59.072Z"
+}

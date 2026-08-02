@@ -1,0 +1,51 @@
+{
+  "root": {
+    "id": "root",
+    "type": "root",
+    "status": "generated",
+    "children": [
+      {
+        "id": "page-simple-login",
+        "type": "page",
+        "htmlSrc": "pages/simple-login.html",
+        "status": "generated",
+        "children": []
+      },
+      {
+        "id": "page-admin-login",
+        "type": "page",
+        "htmlSrc": "pages/admin-login.html",
+        "status": "generated",
+        "children": []
+      },
+      {
+        "id": "page-reseller-login",
+        "type": "page",
+        "htmlSrc": "pages/reseller-login.html",
+        "status": "generated",
+        "children": []
+      },
+      {
+        "id": "page-admin-dashboard",
+        "type": "page",
+        "htmlSrc": "pages/admin-dashboard.html",
+        "status": "generated",
+        "children": []
+      },
+      {
+        "id": "page-user-dashboard",
+        "type": "page",
+        "htmlSrc": "pages/user-dashboard.html",
+        "status": "generated",
+        "children": []
+      },
+      {
+        "id": "page-reseller-dashboard",
+        "type": "page",
+        "htmlSrc": "pages/reseller-dashboard.html",
+        "status": "generated",
+        "children": []
+      }
+    ]
+  }
+}

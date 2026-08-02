@@ -1,0 +1,14 @@
+{
+  "name": "reseller-subscription-control",
+  "version": "1.0.0",
+  "description": "Client subscription management app with MySQL-backed admin dashboard and credential access endpoint.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.15.1"
+  }
+}

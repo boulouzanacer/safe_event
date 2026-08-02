@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "skillProvenance": {
+    "schema_version": "1.0",
+    "name": "solo-design",
+    "version": "2026.07.22.00.00.00",
+    "release": "prompt-base-cloud-ssot-migration",
+    "version_source": "skill-release-manifest.json",
+    "read_status": "ok"
+  },
+  "project": {
+    "resolvedLane": "existing_edit_add_comparison",
+    "sourceProjectLaneHeritage": "library_bound",
+    "intentProfile": {
+      "caseFamily": "existing_edit_add_comparison",
+      "surface": "web-app",
+      "artifactType": "comparison-page-mutation",
+      "operatingMode": "library-bound"
+    },
+    "selectedIntentWorkflowRead": true,
+    "contextRequirementsLoaded": [
+      {
+        "path": "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-08-02T00:00:00.000Z"
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-08-02T00:00:00.000Z"
+      },
+      {
+        "path": "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-08-02T00:00:00.000Z"
+      },
+      {
+        "path": "delivery-quality/page-rendering-quality-gate.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-08-02T00:00:00.000Z"
+      },
+      {
+        "path": "delivery-quality/design-artifact-validation.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-08-02T00:00:00.000Z"
+      },
+      {
+        "path": "delivery-quality/delivery-evidence-contract.md",
+        "readStatus": "loaded",
+        "bodyRead": true,
+        "recordedAt": "2026-08-02T00:00:00.000Z"
+      }
+    ],
+    "contextReadScope": {
+      "selectedIntentWorkflow": "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+      "runtimeFiles": [
+        "intent-workflows/intent-project-mutation/edit-existing-project.md",
+        "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md",
+        "intent-workflows/intent-project-mutation/orchestration-summary-fields.md",
+        "intent-workflows/intent-project-mutation/comparison-page-contract.md",
+        "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md"
+      ],
+      "designLibraryFiles": [
+        "README.md",
+        "metadata.json",
+        "library-consumption.json",
+        "SKILL.md",
+        "css.json",
+        "components/index.json",
+        "components/button.json",
+        "components/card.json",
+        "components/input.json",
+        "components/navigation.json",
+        "components/comparison-table.json",
+        "preview/component-navigation.html",
+        "preview/component-input.html",
+        "ui_kits/website/index.html"
+      ]
+    },
+    "readScopeLedger": [
+      {
+        "ownerLane": "existing_edit_add_comparison",
+        "paths": [
+          "intent-workflows/intent-project-mutation/INTENT_WORKFLOW.md",
+          "shared-runtime/runtime-boundaries/lane-runtime-contracts.md",
+          "shared-runtime/agent-dispatch-runtime/lane-dispatch-index.md",
+          "shared-runtime/agent-dispatch-runtime/shared-page-rendering-kernel.md",
+          "delivery-quality/page-rendering-quality-gate.md",
+          "delivery-quality/design-artifact-validation.md",
+          "delivery-quality/delivery-evidence-contract.md"
+        ]
+      }
+    ],
+    "dispatchPreflightManifest": [
+      {
+        "nodeId": "page-admin-dashboard",
+        "htmlSrc": "pages/admin-dashboard.html",
+        "laneContract": {
+          "resolvedLane": "library_bound",
+          "packetType": "LibraryBoundPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-page-library-bound/library-bound-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-page-library-bound/dispatch-contract.md"
+        },
+        "sharedTemplate": null,
+        "supplementaryReads": [
+          {
+            "path": "preview/component-navigation.html",
+            "reason": "header and segmented navigation",
+            "ownerLane": "library_bound"
+          }
+        ],
+        "allowedWritePaths": [
+          "pages/admin-dashboard.html"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/admin-dashboard.html"
+          ]
+        }
+      },
+      {
+        "nodeId": "page-user-dashboard",
+        "htmlSrc": "pages/user-dashboard.html",
+        "laneContract": {
+          "resolvedLane": "library_bound",
+          "packetType": "LibraryBoundPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-page-library-bound/library-bound-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-page-library-bound/dispatch-contract.md"
+        },
+        "sharedTemplate": null,
+        "supplementaryReads": [
+          {
+            "path": "preview/component-navigation.html",
+            "reason": "compact tab and header behavior",
+            "ownerLane": "library_bound"
+          }
+        ],
+        "allowedWritePaths": [
+          "pages/user-dashboard.html"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/user-dashboard.html"
+          ]
+        }
+      },
+      {
+        "nodeId": "page-reseller-dashboard",
+        "htmlSrc": "pages/reseller-dashboard.html",
+        "laneContract": {
+          "resolvedLane": "library_bound",
+          "packetType": "LibraryBoundPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-page-library-bound/library-bound-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-page-library-bound/dispatch-contract.md"
+        },
+        "sharedTemplate": null,
+        "supplementaryReads": [
+          {
+            "path": "preview/component-navigation.html",
+            "reason": "portal header and list controls",
+            "ownerLane": "library_bound"
+          }
+        ],
+        "allowedWritePaths": [
+          "pages/reseller-dashboard.html"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/reseller-dashboard.html"
+          ]
+        }
+      },
+      {
+        "nodeId": "page-simple-login",
+        "htmlSrc": "pages/simple-login.html",
+        "laneContract": {
+          "resolvedLane": "existing_edit_add_comparison",
+          "packetType": "ExistingEditPagePacket",
+          "pageRuntimeGuide": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+          "dispatchContract": "intent-workflows/intent-project-mutation/existing-edit-dispatch-contract.md"
+        },
+        "sharedTemplate": "intent-workflows/intent-project-mutation/existing-edit-page-runtime.md",
+        "supplementaryReads": [
+          {
+            "path": "preview/component-input.html",
+            "reason": "minimal unified credential layout",
+            "ownerLane": "existing_edit_add_comparison"
+          },
+          {
+            "path": "preview/component-navigation.html",
+            "reason": "quiet top-level shell continuity",
+            "ownerLane": "existing_edit_add_comparison"
+          }
+        ],
+        "allowedWritePaths": [
+          "pages/simple-login.html"
+        ],
+        "forbiddenWriteRoots": [
+          "*.design",
+          "runtime-orchestration-summary.json",
+          "validation-report.json",
+          "finish-readiness-report.json"
+        ],
+        "toolPolicy": {
+          "todoWriteAllowed": false,
+          "validationScriptsAllowed": false,
+          "previewAllowed": false,
+          "helperScriptsAllowed": false,
+          "designFileWriteAllowed": false,
+          "allowedWritePaths": [
+            "pages/simple-login.html"
+          ]
+        }
+      }
+    ],
+    "expectedDispatches": [
+      {
+        "nodeId": "page-admin-dashboard",
+        "pageId": "page-admin-dashboard",
+        "targetPageId": "page-admin-dashboard",
+        "htmlSrc": "pages/admin-dashboard.html",
+        "status": "completed",
+        "changedFiles": [
+          "pages/admin-dashboard.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "trace-admin-dashboard-20260802-premium-flow",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-08-02T20:29:38.567Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-user-dashboard",
+        "pageId": "page-user-dashboard",
+        "targetPageId": "page-user-dashboard",
+        "htmlSrc": "pages/user-dashboard.html",
+        "status": "completed",
+        "changedFiles": [
+          "pages/user-dashboard.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "trace-user-dashboard-20260802-premium-flow",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-08-02T20:29:38.614Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-reseller-dashboard",
+        "pageId": "page-reseller-dashboard",
+        "targetPageId": "page-reseller-dashboard",
+        "htmlSrc": "pages/reseller-dashboard.html",
+        "status": "completed",
+        "changedFiles": [
+          "pages/reseller-dashboard.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "trace-reseller-dashboard-20260802-premium-flow",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-08-02T20:29:38.708Z",
+        "source": "record-dispatch-completion.mjs"
+      },
+      {
+        "nodeId": "page-simple-login",
+        "pageId": "page-simple-login",
+        "targetPageId": "page-simple-login",
+        "htmlSrc": "pages/simple-login.html",
+        "status": "completed",
+        "changedFiles": [
+          "pages/simple-login.html"
+        ],
+        "toolCallLedger": {
+          "source": "main-agent-runtime-trace",
+          "traceDigest": "trace-simple-login-20260802-minimal-access-v2",
+          "todoWriteCalls": 0,
+          "previewCalls": 0,
+          "validationScriptCalls": 0,
+          "helperScriptWrites": 0
+        },
+        "recordedAt": "2026-08-02T20:52:05.923Z",
+        "source": "record-dispatch-completion.mjs"
+      }
+    ],
+    "validationRunDiscipline": {
+      "maxFullValidationRuns": 2,
+      "softWarningsTriggerRepair": false,
+      "blockingRepairMode": "targeted-once",
+      "forbiddenRepairTriggers": [
+        "soft-warning-only",
+        "provenance-warning-only",
+        "style-warning-only"
+      ]
+    },
+    "validationHistory": [
+      {
+        "reportPath": "validation-report.json",
+        "checkedAt": "2026-08-02T20:29:47.990Z",
+        "success": true,
+        "exitCode": 0,
+        "renderBlockingErrorCount": 0,
+        "repairPlanHints": []
+      }
+    ],
+    "validationRepairLedger": [],
+    "validationSnapshot": {
+      "reportPath": "validation-report.json",
+      "success": true,
+      "warningCount": 2,
+      "renderBlockingErrorCount": 0
+    },
+    "artifactReadinessEvidence": {},
+    "lowValueCallWatchdog": {
+      "applies": true,
+      "noProgressSignals": [
+        "no_tool_call",
+        "no_artifact_diff",
+        "no_structured_decision"
+      ],
+      "noProgressNextAction": "enter_readiness_or_blocked_summary",
+      "recordedAt": "2026-08-02T00:00:00.000Z"
+    },
+    "sourceAuthorityLock": null,
+    "visualQualityCheckpoints": [],
+    "generationTree": {
+      "path": "generation-tree.json",
+      "rootChildren": [
+        "page-simple-login",
+        "page-admin-login",
+        "page-reseller-login",
+        "page-admin-dashboard",
+        "page-user-dashboard",
+        "page-reseller-dashboard"
+      ]
+    },
+    "designProjectPath": "/Users/mac-faress/Documents/trae_projects/safe_event_web/reseller-subscription-control",
+    "mainAgentPostDispatchMutations": []
+  },
+  "designSource": {
+    "operatingMode": "library-bound",
+    "libraryIdentity": {
+      "name": "Apple",
+      "id": "dl_builtin_apple",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "/Users/mac-faress/.trae/design_libraries/dl_builtin_apple",
+      "versionSource": null
+    },
+    "brandPrefix": "apple",
+    "cssPath": "colors_and_type.css",
+    "tokenFidelity": "strict",
+    "actualTokenNameReference": [
+      "apple-background",
+      "apple-foreground",
+      "apple-card",
+      "apple-card-foreground",
+      "apple-popover",
+      "apple-popover-foreground",
+      "apple-primary",
+      "apple-primary-foreground",
+      "apple-secondary",
+      "apple-secondary-foreground",
+      "apple-muted",
+      "apple-muted-foreground",
+      "apple-accent",
+      "apple-accent-foreground",
+      "apple-destructive",
+      "apple-destructive-foreground",
+      "apple-border",
+      "apple-input",
+      "apple-ring",
+      "apple-chart-1",
+      "apple-chart-2",
+      "apple-chart-3",
+      "apple-chart-4",
+      "apple-chart-5",
+      "apple-sidebar",
+      "apple-sidebar-foreground",
+      "apple-sidebar-primary",
+      "apple-sidebar-primary-foreground",
+      "apple-sidebar-accent",
+      "apple-sidebar-accent-foreground",
+      "apple-radius-sm",
+      "apple-radius-md",
+      "apple-radius-lg"
+    ],
+    "componentPlan": [
+      {
+        "slug": "button",
+        "previewFile": "preview/component-button.html",
+        "contractFile": "components/button.json"
+      },
+      {
+        "slug": "card",
+        "previewFile": "preview/component-card.html",
+        "contractFile": "components/card.json"
+      },
+      {
+        "slug": "input",
+        "previewFile": "preview/component-input.html",
+        "contractFile": "components/input.json"
+      },
+      {
+        "slug": "navigation",
+        "previewFile": "preview/component-navigation.html",
+        "contractFile": "components/navigation.json"
+      },
+      {
+        "slug": "comparison-table",
+        "previewFile": "preview/component-comparison-table.html",
+        "contractFile": "components/comparison-table.json"
+      }
+    ],
+    "allowedComponents": [
+      "button",
+      "card",
+      "comparison-table",
+      "input",
+      "navigation",
+      "product-grid"
+    ],
+    "forbiddenInventedComponents": [],
+    "uiKitSummary": "ui_kits/website/index.html",
+    "designDecisionSummary": "Apple-inspired premium SaaS dashboards with restrained surfaces, crisp editorial hierarchy, soft rounded radius, limited accent usage, whisper-light shadows, and responsive management views for admins, limited users, and resellers."
+  },
+  "pages": [
+    {
+      "nodeId": "page-simple-login",
+      "title": "Simple Access",
+      "htmlSrc": "pages/simple-login.html",
+      "themeMode": "light",
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "componentPlan": [
+        "input",
+        "button",
+        "card"
+      ]
+    },
+    {
+      "nodeId": "page-admin-login",
+      "title": "Archived Admin Access",
+      "htmlSrc": "pages/admin-login.html",
+      "themeMode": "light",
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "componentPlan": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "nodeId": "page-reseller-login",
+      "title": "Archived Reseller Access",
+      "htmlSrc": "pages/reseller-login.html",
+      "themeMode": "light",
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "componentPlan": [
+        "button",
+        "card"
+      ]
+    },
+    {
+      "nodeId": "page-admin-dashboard",
+      "title": "Admin Dashboard",
+      "htmlSrc": "pages/admin-dashboard.html",
+      "themeMode": "light",
+      "pageType": "information-dense",
+      "viewportMode": "document-scroll",
+      "componentPlan": [
+        "navigation",
+        "button",
+        "card",
+        "comparison-table"
+      ]
+    },
+    {
+      "nodeId": "page-user-dashboard",
+      "title": "User Dashboard",
+      "htmlSrc": "pages/user-dashboard.html",
+      "themeMode": "light",
+      "pageType": "task-driven",
+      "viewportMode": "document-scroll",
+      "componentPlan": [
+        "navigation",
+        "button",
+        "card"
+      ]
+    },
+    {
+      "nodeId": "page-reseller-dashboard",
+      "title": "Reseller Dashboard",
+      "htmlSrc": "pages/reseller-dashboard.html",
+      "themeMode": "light",
+      "pageType": "information-dense",
+      "viewportMode": "document-scroll",
+      "componentPlan": [
+        "navigation",
+        "button",
+        "card",
+        "comparison-table"
+      ]
+    }
+  ]
+}

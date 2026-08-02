@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Control Login</title>
+    <link rel="stylesheet" href="/colors_and_type.css">
+    <link rel="stylesheet" href="/pages/app.css">
+</head>
+<body>
+    <main class="app-shell" style="min-height:100vh; display:grid; place-items:center;">
+        <section class="card-surface" style="width:min(100%, 460px); padding:32px;">
+            <div class="title-stack" style="text-align:center; margin-bottom:24px;">
+                <div class="brand-line" style="justify-content:center;">
+                    <span class="logo-dot" aria-hidden="true"></span>
+                    <span class="muted" style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase;">Subscription Control</span>
+                </div>
+                <p style="font-size:30px; font-weight:700; margin-top:18px;">Admin sign in</p>
+                <p class="muted">Manage client accounts, subscriptions, current IP, and database path records.</p>
+            </div>
+
+            <form id="login-form" class="grid-cards">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" placeholder="admin" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign in</button>
+            </form>
+
+            <div id="login-message" class="message" role="status" aria-live="polite"></div>
+
+            <div class="card-surface" style="margin-top:18px; padding:16px; background:var(--background);">
+                <p style="margin:0 0 8px; font-weight:600;">Included API endpoint</p>
+                <p class="muted" style="margin:0;">Use <code>POST /api/client-access</code> with <code>username</code>, <code>password</code>, <code>current_ip</code>, and <code>database_path</code> to update the matching client record.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/pages/login.js"></script>
+</body>
+</html>

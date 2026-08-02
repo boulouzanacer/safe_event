@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Control Dashboard</title>
+    <link rel="stylesheet" href="/colors_and_type.css">
+    <link rel="stylesheet" href="/pages/app.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div class="title-stack">
+                <div class="brand-line">
+                    <span class="logo-dot" aria-hidden="true"></span>
+                    <span class="muted" style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase;">Subscription Control</span>
+                </div>
+                <p style="font-size:34px; font-weight:700; margin-top:16px;">Client account and subscription manager</p>
+                <p class="muted">Track usernames, passwords, expiration dates, current IP, and database path for every client account.</p>
+            </div>
+
+            <div class="page-actions">
+                <div class="card-surface" style="padding:14px 18px;">
+                    <span class="muted">Signed in as </span>
+                    <strong id="dashboard-user">Loading...</strong>
+                </div>
+                <button id="logout-button" class="btn btn-secondary" type="button">Logout</button>
+            </div>
+        </header>
+
+        <section class="summary-grid" aria-label="Dashboard summary">
+            <article class="card-surface metric-card">
+                <p class="muted">Total clients</p>
+                <p class="metric-value" id="total-clients">0</p>
+            </article>
+            <article class="card-surface metric-card">
+                <p class="muted">Active clients</p>
+                <p class="metric-value" id="active-clients">0</p>
+            </article>
+            <article class="card-surface metric-card">
+                <p class="muted">Renewal window</p>
+                <p class="metric-value" id="renewal-window">0</p>
+            </article>
+            <article class="card-surface metric-card">
+                <p class="muted">Connected now</p>
+                <p class="metric-value" id="connected-now">0</p>
+            </article>
+        </section>
+
+        <section class="panel-grid" style="margin-top:16px;">
+            <section class="card-surface section-card">
+                <div class="section-head">
+                    <div class="title-stack">
+                        <p class="muted" style="text-transform:uppercase; letter-spacing:0.16em; font-size:12px;">Client editor</p>
+                        <p id="form-title" style="font-size:24px; font-weight:700;">Add new client</p>
+                        <p id="form-subtitle" class="muted">Create a client account with login credentials, subscription dates, IP, and database path.</p>
+                    </div>
+                    <div class="inline-actions">
+                        <button id="cancel-edit" type="button" class="btn btn-secondary" hidden>Cancel edit</button>
+                    </div>
+                </div>
+
+                <form id="client-form" class="form-grid">
+                    <div class="field">
+                        <label for="full_name">Full name</label>
+                        <input id="full_name" name="full_name" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="reseller_name">Reseller</label>
+                        <input id="reseller_name" name="reseller_name" type="text" placeholder="Atlas Distribution" required>
+                    </div>
+                    <div class="field">
+                        <label for="client-username">Username</label>
+                        <input id="client-username" name="username" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="password_value">Password</label>
+                        <input id="password_value" name="password_value" type="text" required>
+                    </div>
+                    <div class="field">
+                        <label for="plan_name">Plan</label>
+                        <input id="plan_name" name="plan_name" type="text" placeholder="Premium 12M" required>
+                    </div>
+                    <div class="field">
+                        <label for="subscription_status">Status</label>
+                        <select id="subscription_status" name="subscription_status">
+                            <option value="active">active</option>
+                            <option value="renew_soon">renew_soon</option>
+                            <option value="expired">expired</option>
+                            <option value="blocked">blocked</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="date_created">Date created</label>
+                        <input id="date_created" name="date_created" type="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="date_expiry">Date expiry</label>
+                        <input id="date_expiry" name="date_expiry" type="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="current_ip">Current IP</label>
+                        <input id="current_ip" name="current_ip" type="text" placeholder="102.64.18.21">
+                    </div>
+                    <div class="field">
+                        <label for="database_path">Database path</label>
+                        <input id="database_path" name="database_path" type="text" placeholder="/srv/client/main.db">
+                    </div>
+                    <div class="field wide">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" placeholder="Operational note, renewal note, or access remark"></textarea>
+                    </div>
+                    <div class="field wide" style="display:flex; align-items:center; gap:10px;">
+                        <input id="is_connected" name="is_connected" type="checkbox" style="width:18px; min-height:auto;">
+                        <label for="is_connected" style="margin:0;">Mark as currently connected</label>
+                    </div>
+                    <div class="inline-actions wide">
+                        <button type="submit" class="btn btn-primary">Create client</button>
+                    </div>
+                </form>
+
+                <div id="form-message" class="message" role="status" aria-live="polite"></div>
+            </section>
+
+            <aside class="grid-cards">
+                <section class="card-surface section-card">
+                    <div class="title-stack">
+                        <p class="muted" style="text-transform:uppercase; letter-spacing:0.16em; font-size:12px;">Client access endpoint</p>
+                        <p style="font-size:22px; font-weight:700;">POST /api/client-access</p>
+                        <p class="muted">This endpoint authenticates with client username and password, then stores the current IP and database path on that client record.</p>
+                    </div>
+                    <div class="endpoint-block" style="margin-top:16px;">{
+  "username": "nbennett",
+  "password": "N0ra!2026",
+  "current_ip": "102.64.18.21",
+  "database_path": "/srv/atlas/client-nora.db"
+}</div>
+                </section>
+
+                <section class="card-surface section-card">
+                    <div class="section-head">
+                        <div class="title-stack">
+                            <p class="muted" style="text-transform:uppercase; letter-spacing:0.16em; font-size:12px;">Recent access logs</p>
+                            <p style="font-size:22px; font-weight:700;">Latest credential activity</p>
+                        </div>
+                    </div>
+                    <div id="logs-container" class="log-list"></div>
+                </section>
+            </aside>
+        </section>
+
+        <section class="card-surface section-card" style="margin-top:16px;">
+            <div class="section-head">
+                <div class="title-stack">
+                    <p class="muted" style="text-transform:uppercase; letter-spacing:0.16em; font-size:12px;">Clients</p>
+                    <p style="font-size:24px; font-weight:700;">All managed client accounts</p>
+                    <p class="muted">Each client stores credentials, subscription state, latest IP, and the database path received from the access endpoint.</p>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Plan</th>
+                            <th>Status</th>
+                            <th>Current IP</th>
+                            <th>Database Path</th>
+                            <th>Expiry</th>
+                            <th>Last Connected</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-table-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/pages/admin-app.js"></script>
+</body>
+</html>
