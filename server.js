@@ -1,10 +1,21 @@
 const crypto = require("crypto");
+const { existsSync } = require("fs");
 const fs = require("fs/promises");
 const path = require("path");
 
 const cookieParser = require("cookie-parser");
+const dotenv = require("dotenv");
 const express = require("express");
 const mysql = require("mysql2/promise");
+
+const envFiles = [".env", ".env.example"];
+for (const envFile of envFiles) {
+  const envPath = path.join(__dirname, envFile);
+  if (existsSync(envPath)) {
+    dotenv.config({ path: envPath });
+    break;
+  }
+}
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
